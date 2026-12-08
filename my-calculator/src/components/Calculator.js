@@ -5,6 +5,22 @@ function Calculator() {
   const [secondVal, setSecondVal] = useState("");
   const [result, setResult] = useState(null);
 
+  function addNumbers() {
+    setResult(Number(firstVal) + Number(secondVal));
+  }
+
+  function subtractNumbers() {
+    setResult(Number(firstVal) - Number(secondVal));
+  }
+
+  function multiplyNumbers() {
+    setResult(Number(firstVal) * Number(secondVal));
+  }
+
+  function divideNumbers() {
+    setResult(Number(firstVal) / Number(secondVal));
+  }
+
   return (
     <div>
       <h1>Calculator</h1>
