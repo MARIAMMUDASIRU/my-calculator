@@ -1,41 +1,56 @@
 import { useState } from "react";
 
 function Calculator() {
-  const [firstVal, setFirtsVal] = useState("");
-  const [secondVal, setSecondVal] = useState("");
-  const [result, setResult] = useState(null);
+  const [input, setInput] = useState("");
+  const [total, setTotal] = useState(0);
 
-  function addNumbers() {
-    setResult(Number(firstVal) + Number(secondVal));
+  function add() {
+    setTotal(total + Number(input));
   }
 
-  function subtractNumbers() {
-    setResult(Number(firstVal) - Number(secondVal));
+  function subtract() {
+    if (input === "") return;
+    setTotal(total - Number(input));
   }
 
-  function multiplyNumbers() {
-    setResult(Number(firstVal) * Number(secondVal));
+  function multiply() {
+    if (input === "") return;
+    setTotal(total * Number(input));
   }
 
-  function divideNumbers() {
-    setResult(Number(firstVal) / Number(secondVal));
+  function divide() {
+    if (input === "" || Number(input) === 0) return;
+    setTotal(total / Number(input));
+  }
+
+  function resetInput() {
+    setInput("");
+  }
+
+  function resetResult() {
+    setTotal(0);
   }
 
   return (
     <div>
-      <h1>Calculator</h1>
+      <h1>Simplest Working Calculator</h1>
+
+      <p>{total}</p>
+
       <input
         type="number"
-        placeholder="Enter first number"
-        value={firstVal}
-        onChange={(e) => setFirtsVal(e.target.value)}
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
       />
-      <input
-        type="number"
-        placeholder="Enter second number"
-        value={secondVal}
-        onChange={(e) => setSecondVal(e.target.value)}
-      />
+
+      <div>
+        <button onClick={add}>Add</button>
+        <button onClick={subtract}>Subtract</button>
+        <button onClick={multiply}>Multiply</button>
+        <button onClick={divide}>Divide</button>
+        <button onClick={resetInput}>Reset Input</button>
+        <button onClick={resetResult}>Reset Results</button>
+      </div>
     </div>
   );
 }
