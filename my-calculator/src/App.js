@@ -1,4 +1,5 @@
-import Calculator from "./components/Calculator";
+import { useState, useRef } from "react";
+import "./App.css";
 
 function App() {
   return <Calculator />;
