@@ -3,7 +3,7 @@ import "./App.css";
 
 function App() {
   const inputRef = useRef(null);
-  const resultRef = userRef(null);
+  const resultRef = useRef(null);
   const [result, setResult] = useState(0);
 
   function plus(e) {
