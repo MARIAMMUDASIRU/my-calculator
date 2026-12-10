@@ -18,7 +18,7 @@ button {
   background: whitesmoke;
   margin-right: 5px;
 }
-botton:nth-last-child(2), button:nth-last-child(1) {
+button:nth-last-child(1), button:nth-last-child(2) {
   background: tomato;
   color: white;
 }

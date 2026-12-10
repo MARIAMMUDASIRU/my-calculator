@@ -32,7 +32,7 @@ function App() {
     const inputVal = inputRef.current.value;
 
     if (inputVal === 0) {
-      return;
+      return ;
     }
 
     const newResult = result / inputVal;
