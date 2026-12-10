@@ -29,10 +29,10 @@ function App() {
 
   function divide(e) {
     e.preventDefault();
-    const inputVal = inputRef.current.value;
+    const inputVal = Number(inputRef.current.value);
 
     if (inputVal === 0) {
-      return ;
+      return alert("You cannot divide by zero!");
     }
 
     const newResult = result / inputVal;
